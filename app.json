@@ -2,28 +2,73 @@
   "expo": {
     "name": "algoaceExpoStarterKit",
     "slug": "algoaceExpoStarterKit",
+    "scheme": "algoaceExpoStarterKit",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./src/assets/images/ios-light.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "dark": "./src/assets/images/ios-dark.png",
+      "light": "./src/assets/images/ios-light.png",
+      "tinted": "./src/assets/images/ios-tinted.png",
+      "bundleIdentifier": "com.algoaceExpoStarterKit.app"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./src/assets/images/adaptive-icon.png",
+        "monochromeImage": "./src/assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.algoaceExpoStarterKit.app",
+      "permissions": ["READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "ACCESS_MEDIA_LOCATION"]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#E44100",
+          "image": "./src/assets/images/splash-light.png",
+          "dark": {
+            "image": "./src/assets/images/splash-dark.png",
+            "backgroundColor": "#4034E7"
+          },
+          "imageWidth": 200
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./src/assets/fonts/OpenSans-Regular.ttf",
+            "./src/assets/fonts/OpenSans-Medium.ttf",
+            "./src/assets/fonts/OpenSans-Bold.ttf",
+            "./src/assets/fonts/OpenSans-ExtraBold.ttf",
+            "./src/assets/fonts/OpenSans-Light.ttf",
+            "./src/assets/fonts/OpenSans-SemiBold.ttf",
+            "./src/assets/fonts/OpenSans-Italic.ttf",
+            "./src/assets/fonts/Zain-Regular.ttf",
+            "./src/assets/fonts/Zain-Bold.ttf",
+            "./src/assets/fonts/Zain-Black.ttf",
+            "./src/assets/fonts/Zain-ExtraBold.ttf",
+            "./src/assets/fonts/Zain-Light.ttf",
+            "./src/assets/fonts/Zain-ExtraLight.ttf",
+            "./src/assets/fonts/Zain-Italic.ttf",
+            "./src/assets/fonts/Zain-LightItalic.ttf"
+          ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app accesses your photos to let you share them with your friends."
+        }
+      ]
+    ]
   }
 }
