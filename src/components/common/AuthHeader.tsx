@@ -3,7 +3,8 @@ import React from 'react';
 import {TxKeyPath} from '../../i18n/types';
 import AppText from './AppText';
 import {useTheme} from '@react-navigation/native';
-import {CustomTheme} from '../../theme';
+import {CustomTheme, SPACING} from '../../theme';
+import {normalizeHeight} from '@/utils/responsive';
 
 interface authHeaderType {
   text1: TxKeyPath;
@@ -12,7 +13,7 @@ interface authHeaderType {
   upperTextStyle?: ViewStyle;
 }
 
-export default function AuthHeader(props: authHeaderType): JSX.Element {
+export default function AuthHeader(props: authHeaderType): React.JSX.Element {
   /*
    ** Props
    */
@@ -24,7 +25,7 @@ export default function AuthHeader(props: authHeaderType): JSX.Element {
 
   return (
     <View style={[styles.mainView, viewStyle]}>
-      <AppText presetStyle={'heading'} transText={text1} style={upperTextStyle} />
+      <AppText presetStyle={'heading'} transText={text1} style={[styles.uppperTextStyle, upperTextStyle]} />
       <AppText
         presetStyle={'headingDescription'}
         transText={text2}
@@ -36,9 +37,8 @@ export default function AuthHeader(props: authHeaderType): JSX.Element {
 }
 
 const styles = StyleSheet.create({
-  lowerTextStyle: {marginTop: 10},
-  mainView: {
-    marginLeft: 21,
-    marginVertical: 30,
-  },
+  uppperTextStyle: {paddingTop: normalizeHeight(SPACING.base)},
+
+  lowerTextStyle: {marginTop: normalizeHeight('xs'), marginBottom: normalizeHeight('xxl')},
+  mainView: {},
 });

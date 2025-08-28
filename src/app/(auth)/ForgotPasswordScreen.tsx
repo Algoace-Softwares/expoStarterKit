@@ -1,13 +1,12 @@
 import React, {useState} from 'react';
 import {StyleSheet} from 'react-native';
-import {AppButton, AppScreen, AppText, InputTextLabel} from '@/components';
+import {AppButton, AppScreen, AppText, AuthHeader, InputTextLabel} from '@/components';
 import {useRouter} from 'expo-router';
 import {ZodError} from 'zod';
 import {en} from '@/labels';
 import {normalizeHeight} from '@/utils';
 import {emailSchema} from '@/utils/SchemaValidation';
 import {forgotPassword} from '@/store/authSlice/authApiService';
-import {SPACING} from '@/theme';
 
 export default function ForgotPasswordScreen() {
   /*
@@ -68,12 +67,7 @@ export default function ForgotPasswordScreen() {
 
   return (
     <AppScreen>
-      <AppText style={{paddingTop: SPACING.base}} transText={'forgotPasswordBold'} presetStyle={'heading'} />
-      <AppText
-        style={styles.headingLabelTextStyle}
-        transText={'forgotPasswordLable'}
-        presetStyle={'headingDescription'}
-      />
+      <AuthHeader text1={'forgotPasswordBold'} text2={'forgotPasswordLable'} />
 
       <InputTextLabel
         placeHolder='Enter your email address'
@@ -89,7 +83,7 @@ export default function ForgotPasswordScreen() {
 
       <AppText style={styles.dontHaveAccountStyle} presetStyle={'smallLabel'} presetColor={'textTransparent'}>
         {en.rememberPass}
-        <AppText onPress={() => router.back()} presetStyle={'smallLabelBold'} presetColor={'textSecondary'}>
+        <AppText onPress={() => router.back()} presetStyle={'smallLabelBold'} presetColor={'textDark'}>
           {en.signin}
         </AppText>
       </AppText>
@@ -100,9 +94,5 @@ export default function ForgotPasswordScreen() {
 const styles = StyleSheet.create({
   dontHaveAccountStyle: {
     marginTop: normalizeHeight('sm'),
-  },
-
-  headingLabelTextStyle: {
-    marginVertical: normalizeHeight('sm'),
   },
 });

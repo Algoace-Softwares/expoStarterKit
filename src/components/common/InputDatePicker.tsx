@@ -59,24 +59,12 @@ export default function InputDatePicker(props: InputDatePickerType): React.JSX.E
     if (value) {
       const tempDate = new Date(value);
       return (
-        <AppText presetStyle={'smallLabel'} presetColor={'textSecondary'}>
-          {(() => {
-            const date = new Date(tempDate);
-            date.setDate(date.getDate() - 1);
-            return date.toLocaleDateString('en-US');
-          })()}
+        <AppText presetStyle={'smallLabel'} presetColor={'textDark'}>
+          {tempDate.toLocaleDateString('en-US')}
         </AppText>
       );
     } else {
-      return (
-        <AppText presetStyle={'smallLabel'} presetColor={'textTransparent'}>
-          {(() => {
-            const date = new Date();
-            date.setDate(date.getDate() - 1);
-            return date.toLocaleDateString();
-          })()}
-        </AppText>
-      );
+      return <AppText presetStyle={'smallLabel'} presetColor={'textDark'} />;
     }
   };
   /**
@@ -101,12 +89,7 @@ export default function InputDatePicker(props: InputDatePickerType): React.JSX.E
 
   return (
     <TouchableOpacity style={[styles.mainContStyle, viewStyle]} onPress={() => setDatePickerModal(true)}>
-      <AppText
-        transText={textLable}
-        presetStyle={'smallLabel'}
-        style={textLabelStyle}
-        presetColor={'textTransparent'}
-      />
+      <AppText transText={textLable} presetStyle={'smallLabelBold'} style={textLabelStyle} presetColor={'textDark'} />
 
       <View
         style={[
@@ -131,8 +114,8 @@ export default function InputDatePicker(props: InputDatePickerType): React.JSX.E
           onPressDate(date);
           clearValidationError?.(name || '');
         }}
-        value={value ?? new Date()} // Always pass a valid Date object!
-        isDOB={isDOB} // ✅ Pass down
+        value={value ?? new Date()}
+        isDOB={isDOB}
       />
     </TouchableOpacity>
   );

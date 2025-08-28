@@ -2,7 +2,6 @@ import React, {useState} from 'react';
 import {
   AppButton,
   AuthHeader,
-  BackButton,
   InputLablePhoneNumber,
   InputTextLabelDropDown,
   InputTextLableCountry,
@@ -11,7 +10,7 @@ import {
 } from '../../components';
 import {countryStates} from '../../data';
 import {StyleSheet} from 'react-native';
-import {useLocalSearchParams, useRouter} from 'expo-router';
+import {useLocalSearchParams} from 'expo-router';
 import useImagePicker from '@/hooks/useImagePicker';
 import {ImagePickerAsset} from 'expo-image-picker';
 
@@ -20,12 +19,14 @@ export default function ContactScreen() {
    ** Routing params
    */
 
-  const {lastName, email, password, firstName} = useLocalSearchParams<{
+  const {lastName, email, password, firstName, dateOfBirth} = useLocalSearchParams<{
     lastName: string;
     email: string;
-    password: string;
     firstName: string;
+    dateOfBirth: string;
+    password: string;
   }>();
+  console.log('🚀 ~ ContactScreen ~ lastName:', lastName, email, password, firstName, dateOfBirth);
   /*
    ** States
    */
@@ -37,45 +38,28 @@ export default function ContactScreen() {
   /*
    ** Hooks
    */
-  const router = useRouter();
   const {onPressImageUpload} = useImagePicker();
   /*
    ** Functions
    */
-  const checkTextFieldValidation = (): boolean => {
-    if (!phoneNumber || !state) {
-      return false;
-    }
-    return true;
-  };
+
   /*
    ** when signUp pressedfor
    */
   const SignUpPressed = async () => {
-    if (!checkTextFieldValidation()) {
-      return;
-    }
     try {
-      const params = {
-        emailAddress: email?.toLowerCase(),
-        password,
-        firstName,
-        lastName,
-        phoneNumber: phoneNumber ? `+1${phoneNumber}` : undefined,
-        state,
-        city: country,
-      };
+      // UserSignup.parse({
+      //   state,
+      //   country,
+      //   phoneNumber: phoneNumber ? `+1${phoneNumber}` : undefined,
+      // });
 
-      console.log('params is:', params);
       setLoading(true);
       //   await signUp(params);z
       setLoading(false);
 
       // navigating to another screen
-      router.navigate('ConfirmSignupScreen', {
-        email,
-        password,
-      });
+      // await signUp(firstName.trim(), lastName.trim(), email.trim(), password.trim(), dateOfBirth as Date);
     } catch (error) {
       setLoading(false);
       console.log('🚀 ~ SignUpPressed ~ error:', error);
@@ -100,7 +84,6 @@ export default function ContactScreen() {
 
   return (
     <AppScreen>
-      <BackButton />
       <AuthHeader text1={'contact'} text2={'contactLable'} />
       {/* Profile Image uploader */}
       <ProfileImageUploader loading={loading} onPressCamera={onPressMedia} imageAsset={imageAsset} />

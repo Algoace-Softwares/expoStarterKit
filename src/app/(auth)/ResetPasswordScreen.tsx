@@ -1,12 +1,12 @@
 import React, {useEffect, useState} from 'react';
 import {Keyboard, StyleSheet, Text} from 'react-native';
-import {AppButton, AppScreen, AppText, InputTextLabel, Loading} from '@/components';
+import {AppButton, AppScreen, AppText, AuthHeader, InputTextLabel, Loading} from '@/components';
 import {useLocalSearchParams} from 'expo-router';
 import {ZodError} from 'zod';
 import {normalizeHeight} from '@/utils';
 import {OTPCodeSchema, resetPasswordSchema} from '@/utils/SchemaValidation';
 import {forgotPassword, resetPassword} from '@/store/authSlice/authApiService';
-import {COLORS, Globaltypography, SPACING} from '@/theme';
+import {COLORS, Globaltypography} from '@/theme';
 import {en} from '@/labels';
 
 export default function ResetPasswordScreen() {
@@ -112,10 +112,7 @@ export default function ResetPasswordScreen() {
       return (
         <AppText style={styles.dontHaveAccountStyle} presetStyle={'smallLabel'} presetColor={'textTransparent'}>
           {en.notReceiveCode}
-          <AppText
-            onPress={() => resendResetPasswordOTP()}
-            presetStyle={'smallLabelBold'}
-            presetColor={'textSecondary'}>
+          <AppText onPress={() => resendResetPasswordOTP()} presetStyle={'smallLabelBold'} presetColor={'textDark'}>
             {en.resendCode}
           </AppText>
         </AppText>
@@ -151,12 +148,7 @@ export default function ResetPasswordScreen() {
 
   return (
     <AppScreen preset='scroll'>
-      <AppText style={{paddingTop: SPACING.base}} transText={'resetPassword'} presetStyle={'heading'} />
-      <AppText
-        style={styles.headingLabelTextStyle}
-        transText={'resetPasswordLabel'}
-        presetStyle={'headingDescription'}
-      />
+      <AuthHeader text1={'resetPassword'} text2={'resetPasswordLabel'} />
 
       <InputTextLabel
         onChangeText={setConfirmationCode}
@@ -204,12 +196,9 @@ const styles = StyleSheet.create({
     // alignSelf: 'flex-end',
   },
 
-  headingLabelTextStyle: {
-    marginVertical: normalizeHeight('sm'),
-  },
   resendText: {
     marginTop: normalizeHeight('base'),
-    color: COLORS.textTransparent,
+    color: COLORS.textDark,
     // alignSelf: 'flex-end',
     ...Globaltypography.smallLabelBold,
   },

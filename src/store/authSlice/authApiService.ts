@@ -233,7 +233,7 @@ export const changePassword = async (currentPassword: string, newPassword: strin
 export const resetPassword = async (email: string, newPassword: string, confirmationCode: string) => {
   try {
     // const checkNewPass = await Auth.forgotPasswordSubmit(email, confirmationCode, newPassword);
-    console.log('🚀 ~ checkNewPass:', checkNewPass);
+    // console.log('🚀 ~ checkNewPass:', checkNewPass);
     // showing toast
     appUtils.showToast('success', translate('MESSAGES.passwordUpdateSuccess'), 'success');
     router.dismissAll();

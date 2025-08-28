@@ -157,7 +157,6 @@ export const UserSignup = nameSchema
         },
         {message: 'You must be at least 18 years old'},
       ),
-    role: z.string().min(1, {message: 'Role selection is required'}),
   })
   .refine(data => data.password === data.confirmPassword, {
     message: en.MESSAGES.passwordNotMatch,

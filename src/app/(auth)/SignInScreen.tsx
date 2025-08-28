@@ -1,11 +1,11 @@
 import React, {useState} from 'react';
 import {StyleSheet, TouchableOpacity, View} from 'react-native';
-import {AppButton, AppScreen, AppText, Divider, InputTextLabel} from '@/components';
+import {AppButton, AppScreen, AppText, AuthHeader, Divider, InputTextLabel} from '@/components';
 import {useRouter} from 'expo-router';
 import {ZodError} from 'zod';
 import {en} from '@/labels';
 import {signIn} from '@/store/authSlice/authApiService';
-import {Globaltypography, SPACING} from '@/theme';
+import {Globaltypography} from '@/theme';
 import {normalizeHeight, normalizeWidth} from '@/utils';
 import {emailSchema, loginPasswordSchema, loginUserSchema} from '@/utils/SchemaValidation';
 import {useTheme} from '@react-navigation/native';
@@ -74,9 +74,7 @@ export default function SignInScreen() {
 
   return (
     <AppScreen>
-      <AppText style={{paddingTop: SPACING.base}} transText={'signInTitle'} presetStyle={'heading'} />
-      <AppText style={styles.headingLabelTextStyle} transText={'signInLabel'} presetStyle={'headingDescription'} />
-
+      <AuthHeader text1={'signInTitle'} text2={'signInLabel'} />
       <InputTextLabel
         placeHolder='Enter your email address'
         onChangeText={setEmail}
@@ -159,11 +157,6 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     paddingLeft: normalizeWidth('base'),
     marginBottom: normalizeHeight('sm'),
-  },
-
-  headingLabelTextStyle: {
-    marginVertical: normalizeHeight('sm'),
-    marginBottom: normalizeHeight('xxl'),
   },
 
   socialLoginContainer: {

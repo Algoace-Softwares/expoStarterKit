@@ -1,8 +1,7 @@
 import React, {useState} from 'react';
 import {StyleSheet, View} from 'react-native';
-import {AppButton, AppScreen, AppText, Divider, InputDatePicker, InputTextLabel} from '@/components';
+import {AppButton, AppScreen, AppText, AuthHeader, Divider, InputDatePicker, InputTextLabel} from '@/components';
 import {en} from '@/labels';
-import {signUp} from '@/store/authSlice/authApiService';
 import {normalizeHeight, normalizeWidth} from '@/utils';
 import {UserSignup, emailSchema, signUpPasswordSchema} from '@/utils/SchemaValidation';
 import {useRouter} from 'expo-router';
@@ -15,11 +14,11 @@ export default function SignUpScreen() {
   /*
    ** States
    */
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [firstName, setFirstName] = useState('shaheer');
+  const [lastName, setLastName] = useState('ahmed');
+  const [email, setEmail] = useState('shaheer.ahmed@gmail.com');
+  const [password, setPassword] = useState('Admin123!');
+  const [confirmPassword, setConfirmPassword] = useState('Admin123!');
   const [loading, setLoading] = useState(false);
   const [validationError, setValidationError] = useState<undefined | ZodError>(undefined);
   const [dateOfBirth, setDateOfBirth] = useState<Date | null>(null);
@@ -75,7 +74,11 @@ export default function SignUpScreen() {
       });
       // sigining user
 
-      await signUp(firstName.trim(), lastName.trim(), email.trim(), password.trim(), dateOfBirth as Date);
+      // await signUp(firstName.trim(), lastName.trim(), email.trim(), password.trim(), dateOfBirth as Date);
+      router.navigate({
+        pathname: '/ContactScreen',
+        params: {email, firstName, lastName, dateOfBirth: dateOfBirth?.toISOString().split('T')[0], password},
+      });
     } catch (error) {
       console.log('🚀 ~ handleSignIn ~ error:', error);
       // If zod error then saving it to show below text input
@@ -89,12 +92,7 @@ export default function SignUpScreen() {
 
   return (
     <AppScreen preset='scroll'>
-      <AppText style={{marginTop: normalizeHeight('xl')}} transText={'signUp'} presetStyle={'heading'} />
-      <AppText
-        style={{marginBottom: normalizeHeight('xl')}}
-        transText={'signUpLabel'}
-        presetStyle={'headingDescription'}
-      />
+      <AuthHeader text1={'signUp'} text2={'signUpLabel'} />
       <InputTextLabel
         textLable={'firstName'}
         placeHolder='Enter your first name'

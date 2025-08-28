@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {StyleSheet, Text} from 'react-native';
-import {AppButton, AppScreen, AppText, InputTextLabel, Loading} from '@/components';
+import {AppButton, AppScreen, AppText, AuthHeader, InputTextLabel, Loading} from '@/components';
 import {useLocalSearchParams} from 'expo-router';
 import {ZodError} from 'zod';
 import {normalizeHeight} from '@/utils';
@@ -147,8 +147,7 @@ export default function ConfirmSignUpScreen() {
 
   return (
     <AppScreen>
-      <AppText transText={'enterYouOtp'} presetStyle={'heading'} />
-      <AppText style={styles.headingLabelTextStyle} transText={'enterYouOtpLabel'} presetStyle={'headingDescription'} />
+      <AuthHeader text1={'enterYouOtp'} text2={'enterYouOtpLabel'} />
 
       <InputTextLabel
         onChangeText={setCode}
@@ -181,9 +180,5 @@ const styles = StyleSheet.create({
     marginTop: normalizeHeight('sm'),
     // alignSelf: 'flex-end',
     ...Globaltypography.smallLabel,
-  },
-
-  headingLabelTextStyle: {
-    marginVertical: normalizeHeight('sm'),
   },
 });
